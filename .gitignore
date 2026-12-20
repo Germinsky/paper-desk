@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Vercel
+node_modules/
+.next/
+.vercel/
+
+# Secrets / env files
+.env
+.env.*
+*.pem
+*.key
+
+# Held back after secret/privacy scan (kept on disk, not published)
+/overnight_pass_check.py
+/x402/LAUNCH.md
+
+# Runtime / caches / backups
+cache/
+*_cache.json
+*.bak-*
+backups/
+.desk.lock
+*.log
+
+# Large third-party reference video (frames kept)
+/ref/post.mp4

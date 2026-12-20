@@ -1,0 +1,3168 @@
+{
+ "window_cst": [
+  "2026-10-22 20:15",
+  "2026-11-21 19:15"
+ ],
+ "hl_calls": 13,
+ "bars": {
+  "BTC": 2990,
+  "ETH": 2990,
+  "SOL": 2990,
+  "XRP": 2990
+ },
+ "etf_rows": 735,
+ "overnight_all_gates": {
+  "signals": 1986,
+  "gated": {
+   "total": 1426,
+   "reasons": {
+    "outside session": 1089,
+    "squeeze: rsi oversold": 301,
+    "squeeze: funding/premium": 182,
+    "score too low": 308,
+    "macro risk-on": 256
+   }
+  },
+  "expired_unfilled": 3,
+  "accounts": {
+   "5x": {
+    "trades": 158,
+    "wins": 56,
+    "win_rate": 0.35443037974683544,
+    "final_equity": 122.23949917840469,
+    "pnl": -27.760500821595315,
+    "max_dd_mtm": 0.19830114977360724,
+    "biggest_loss": -2.0478307019709487,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 128,
+     "FILL_TP2": 18,
+     "FILL_TIMEOUT": 12,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     5
+    ]
+   },
+   "40x": {
+    "trades": 140,
+    "wins": 50,
+    "win_rate": 0.35714285714285715,
+    "final_equity": 55.745846682137234,
+    "pnl": -94.25415331786277,
+    "max_dd_mtm": 0.6685743072860297,
+    "biggest_loss": -5.976795146640627,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 117,
+     "FILL_TP2": 15,
+     "FILL_TIMEOUT": 8,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     20,
+     25,
+     40
+    ]
+   }
+  },
+  "trades": [
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1792796400000,
+    "exit_ms": 1792799100000,
+    "pnl": -0.6618315994669094,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1792796400000,
+    "exit_ms": 1792799100000,
+    "pnl": -5.30896266815618,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792799100000,
+    "exit_ms": 1792804500000,
+    "pnl": -0.14476195919753437,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792799100000,
+    "exit_ms": 1792804500000,
+    "pnl": -0.5790478367901375,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792798200000,
+    "exit_ms": 1792807200000,
+    "pnl": -0.5624202978663503,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792798200000,
+    "exit_ms": 1792807200000,
+    "pnl": -2.809427541798313,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792802700000,
+    "exit_ms": 1792810800000,
+    "pnl": -1.1962149450276525,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792802700000,
+    "exit_ms": 1792810800000,
+    "pnl": -4.630176813081173,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792819800000,
+    "exit_ms": 1792833300000,
+    "pnl": 0.9974715160083047,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792819800000,
+    "exit_ms": 1792833300000,
+    "pnl": 3.69895687186413,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792821600000,
+    "exit_ms": 1792835100000,
+    "pnl": 1.0187411725613884,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792821600000,
+    "exit_ms": 1792835100000,
+    "pnl": 3.789002255842357,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792831500000,
+    "exit_ms": 1792837800000,
+    "pnl": -0.33609865527539623,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792831500000,
+    "exit_ms": 1792837800000,
+    "pnl": -1.5711534894845047,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792834200000,
+    "exit_ms": 1792837800000,
+    "pnl": -0.6417674231594772,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792834200000,
+    "exit_ms": 1792837800000,
+    "pnl": -2.4571780105900536,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792917000000,
+    "exit_ms": 1792921500000,
+    "pnl": 0.4336195820814221,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792917000000,
+    "exit_ms": 1792921500000,
+    "pnl": 1.6453784141993686,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792917000000,
+    "exit_ms": 1792926000000,
+    "pnl": 0.45792805709883305,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792917000000,
+    "exit_ms": 1792926000000,
+    "pnl": 2.163439639837006,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1792918800000,
+    "exit_ms": 1792928700000,
+    "pnl": -0.4404432210737505,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1792918800000,
+    "exit_ms": 1792928700000,
+    "pnl": -3.3320487159492425,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792972800000,
+    "pnl": -0.31541948768001293,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792972800000,
+    "pnl": -1.489371393389061,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792972800000,
+    "pnl": -0.7514657084330596,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792972800000,
+    "pnl": -2.842500723203312,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792974600000,
+    "pnl": -0.6582240121008646,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1792971000000,
+    "exit_ms": 1792974600000,
+    "pnl": -4.972068478503842,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792977300000,
+    "exit_ms": 1792980000000,
+    "pnl": 0.6855857565796164,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792977300000,
+    "exit_ms": 1792980000000,
+    "pnl": 3.061849816509599,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792977300000,
+    "exit_ms": 1792980000000,
+    "pnl": 0.4555652367597477,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792977300000,
+    "exit_ms": 1792980000000,
+    "pnl": 1.6368096117208633,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792978200000,
+    "exit_ms": 1792980000000,
+    "pnl": 0.48168227485876736,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792978200000,
+    "exit_ms": 1792980000000,
+    "pnl": 1.7207684025989067,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1792980900000,
+    "exit_ms": 1792987200000,
+    "pnl": -0.32268061394546604,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1792980900000,
+    "exit_ms": 1792987200000,
+    "pnl": -2.3958168164445626,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792984500000,
+    "exit_ms": 1792987200000,
+    "pnl": -0.1426019088318699,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792984500000,
+    "exit_ms": 1792987200000,
+    "pnl": -0.5307271041742637,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792986300000,
+    "exit_ms": 1792988100000,
+    "pnl": -1.1826684409203245,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792986300000,
+    "exit_ms": 1792988100000,
+    "pnl": -4.379069632596877,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1792995300000,
+    "exit_ms": 1793002500000,
+    "pnl": 0.6723846485152968,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1792995300000,
+    "exit_ms": 1793002500000,
+    "pnl": 2.3927619216130562,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1792996200000,
+    "exit_ms": 1793002500000,
+    "pnl": -0.5062686094716327,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1792996200000,
+    "exit_ms": 1793002500000,
+    "pnl": -2.243979890095177,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1792996200000,
+    "exit_ms": 1793002500000,
+    "pnl": 0.45136356302641895,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1792996200000,
+    "exit_ms": 1793002500000,
+    "pnl": 1.607487777094089,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793069100000,
+    "exit_ms": 1793082600000,
+    "pnl": 0.2610004845533565,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793069100000,
+    "exit_ms": 1793082600000,
+    "pnl": 1.876650223174405,
+    "exit": "FILL_TIMEOUT",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793069100000,
+    "exit_ms": 1793082600000,
+    "pnl": 0.5483610343134027,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793069100000,
+    "exit_ms": 1793082600000,
+    "pnl": 1.965892959749409,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1793076300000,
+    "exit_ms": 1793087100000,
+    "pnl": -0.5034324924640138,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1793076300000,
+    "exit_ms": 1793087100000,
+    "pnl": -2.2481407241596116,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793346300000,
+    "exit_ms": 1793357100000,
+    "pnl": 0.5922463884843017,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793346300000,
+    "exit_ms": 1793357100000,
+    "pnl": 4.296136500592473,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793422800000,
+    "exit_ms": 1793436300000,
+    "pnl": -0.32825372418299537,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793422800000,
+    "exit_ms": 1793436300000,
+    "pnl": -1.2247449877079828,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793432700000,
+    "exit_ms": 1793441700000,
+    "pnl": -0.44769295061496395,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793432700000,
+    "exit_ms": 1793441700000,
+    "pnl": -1.6665731129344141,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793487600000,
+    "exit_ms": 1793496600000,
+    "pnl": -0.728255427498059,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793487600000,
+    "exit_ms": 1793496600000,
+    "pnl": -2.659306915896138,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793502000000,
+    "exit_ms": 1793511900000,
+    "pnl": -1.0021294065361466,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793502000000,
+    "exit_ms": 1793511900000,
+    "pnl": -3.631648447618172,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793501100000,
+    "exit_ms": 1793512800000,
+    "pnl": -0.8595079082594508,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793501100000,
+    "exit_ms": 1793512800000,
+    "pnl": -3.1031584220276276,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793518200000,
+    "exit_ms": 1793522700000,
+    "pnl": -0.7707818517279519,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793518200000,
+    "exit_ms": 1793522700000,
+    "pnl": -2.67238181487257,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793527200000,
+    "exit_ms": 1793536200000,
+    "pnl": 0.7569386763891482,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793527200000,
+    "exit_ms": 1793536200000,
+    "pnl": 2.5816120419894792,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793578500000,
+    "exit_ms": 1793581200000,
+    "pnl": -0.6741538819146754,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793578500000,
+    "exit_ms": 1793581200000,
+    "pnl": -2.3421035725139148,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793580300000,
+    "exit_ms": 1793581200000,
+    "pnl": -1.1495475260887433,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793580300000,
+    "exit_ms": 1793581200000,
+    "pnl": -3.986093369684343,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793603700000,
+    "exit_ms": 1793608200000,
+    "pnl": -0.8943601525547803,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793603700000,
+    "exit_ms": 1793608200000,
+    "pnl": -2.977277876267887,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793612700000,
+    "exit_ms": 1793620800000,
+    "pnl": 0.35204125095884076,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793612700000,
+    "exit_ms": 1793620800000,
+    "pnl": 1.1493797133954204,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793614500000,
+    "exit_ms": 1793621700000,
+    "pnl": -0.9353812502019461,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793614500000,
+    "exit_ms": 1793621700000,
+    "pnl": -3.052296711185298,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793614500000,
+    "exit_ms": 1793626200000,
+    "pnl": -0.3125055985525321,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793614500000,
+    "exit_ms": 1793626200000,
+    "pnl": -2.048457027874565,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793672100000,
+    "exit_ms": 1793675700000,
+    "pnl": -0.2627355964615696,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793672100000,
+    "exit_ms": 1793675700000,
+    "pnl": -0.8380063468839604,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793673000000,
+    "exit_ms": 1793679300000,
+    "pnl": -0.15336355104576807,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793673000000,
+    "exit_ms": 1793679300000,
+    "pnl": -0.9726916525565833,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1793676600000,
+    "exit_ms": 1793679300000,
+    "pnl": -0.7852303302002797,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1793676600000,
+    "exit_ms": 1793679300000,
+    "pnl": -3.0971584839268997,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": -0.30356035835746076,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": -1.8595145449110029,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": -0.28502986890136967,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": -1.0903306042749512,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": 0.37147797133606486,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793683800000,
+    "exit_ms": 1793687400000,
+    "pnl": 1.1437611222715678,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793694600000,
+    "exit_ms": 1793696400000,
+    "pnl": -0.7918013835817289,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793694600000,
+    "exit_ms": 1793696400000,
+    "pnl": -2.396241029260495,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793695500000,
+    "exit_ms": 1793698200000,
+    "pnl": -0.9650329045583725,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793695500000,
+    "exit_ms": 1793698200000,
+    "pnl": -5.8218378504505095,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1793753100000,
+    "exit_ms": 1793754000000,
+    "pnl": -0.9562928095560802,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1793753100000,
+    "exit_ms": 1793754000000,
+    "pnl": -3.3642131028990865,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793754000000,
+    "exit_ms": 1793757600000,
+    "pnl": 0.5350287982031574,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793754000000,
+    "exit_ms": 1793757600000,
+    "pnl": 1.5117256647216728,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793754900000,
+    "exit_ms": 1793761200000,
+    "pnl": 1.1789309275804265,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793754900000,
+    "exit_ms": 1793761200000,
+    "pnl": 6.4774968942340285,
+    "exit": "FILL_TP2",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793754900000,
+    "exit_ms": 1793762100000,
+    "pnl": 0.636927962755409,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793754900000,
+    "exit_ms": 1793762100000,
+    "pnl": 1.7471693657235527,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1793761200000,
+    "exit_ms": 1793763000000,
+    "pnl": -0.4803909530156871,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1793761200000,
+    "exit_ms": 1793763000000,
+    "pnl": -1.6942150952384687,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1793763000000,
+    "exit_ms": 1793764800000,
+    "pnl": -1.005288154260326,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1793763000000,
+    "exit_ms": 1793764800000,
+    "pnl": -5.976795146640627,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1793763000000,
+    "exit_ms": 1793764800000,
+    "pnl": -0.9713161925026216,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1793763000000,
+    "exit_ms": 1793764800000,
+    "pnl": -2.888554690122175,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1793952000000,
+    "exit_ms": 1793955600000,
+    "pnl": -1.2540767714626972,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1793952000000,
+    "exit_ms": 1793955600000,
+    "pnl": -3.4241748368633647,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794018600000,
+    "exit_ms": 1794020400000,
+    "pnl": 0.5817966256386009,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794018600000,
+    "exit_ms": 1794020400000,
+    "pnl": 1.5347393745294127,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794024900000,
+    "exit_ms": 1794028500000,
+    "pnl": -0.9369495736235117,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794024900000,
+    "exit_ms": 1794028500000,
+    "pnl": -2.517059447785197,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794024900000,
+    "exit_ms": 1794038400000,
+    "pnl": -0.5528268626256054,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794024900000,
+    "exit_ms": 1794038400000,
+    "pnl": -1.4766296462236563,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794044700000,
+    "exit_ms": 1794058200000,
+    "pnl": 0.6000752783414532,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794044700000,
+    "exit_ms": 1794058200000,
+    "pnl": 1.554977677789157,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794047400000,
+    "exit_ms": 1794060900000,
+    "pnl": -0.4146989233947664,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794047400000,
+    "exit_ms": 1794060900000,
+    "pnl": -1.0754525413370941,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794098700000,
+    "exit_ms": 1794106800000,
+    "pnl": 0.3867538707170015,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794098700000,
+    "exit_ms": 1794106800000,
+    "pnl": 1.006584577429017,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794105000000,
+    "exit_ms": 1794109500000,
+    "pnl": -0.7352310657329107,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794105000000,
+    "exit_ms": 1794109500000,
+    "pnl": -1.929196044273535,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794183300000,
+    "exit_ms": 1794186000000,
+    "pnl": -1.643704991017402,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794183300000,
+    "exit_ms": 1794186000000,
+    "pnl": -4.231214783328668,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794183300000,
+    "exit_ms": 1794190500000,
+    "pnl": -1.0669568913699081,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794183300000,
+    "exit_ms": 1794190500000,
+    "pnl": -5.506683067125803,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794187800000,
+    "exit_ms": 1794201300000,
+    "pnl": 0.7462748208046743,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794187800000,
+    "exit_ms": 1794201300000,
+    "pnl": 1.8532491383316076,
+    "exit": "FILL_TIMEOUT",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794202200000,
+    "exit_ms": 1794205800000,
+    "pnl": 1.1463665293015555,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794202200000,
+    "exit_ms": 1794205800000,
+    "pnl": 3.396980689863235,
+    "exit": "FILL_TP2",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794195000000,
+    "exit_ms": 1794206700000,
+    "pnl": 1.325337346388264,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794194100000,
+    "exit_ms": 1794207600000,
+    "pnl": 2.187551948644482,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794202200000,
+    "exit_ms": 1794207600000,
+    "pnl": 3.47184588703812,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794206700000,
+    "exit_ms": 1794208500000,
+    "pnl": 0.7183188934512943,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794206700000,
+    "exit_ms": 1794208500000,
+    "pnl": 2.265725481680485,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794202200000,
+    "exit_ms": 1794212100000,
+    "pnl": 3.1620950722365397,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794208500000,
+    "exit_ms": 1794212100000,
+    "pnl": -0.4842807052632126,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794208500000,
+    "exit_ms": 1794212100000,
+    "pnl": -1.0742713435930116,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794208500000,
+    "exit_ms": 1794212100000,
+    "pnl": -2.7757570120167254,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794209400000,
+    "exit_ms": 1794212100000,
+    "pnl": -0.9912056217258168,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794209400000,
+    "exit_ms": 1794212100000,
+    "pnl": -2.5833784314271293,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794217500000,
+    "exit_ms": 1794222900000,
+    "pnl": -1.0737661257737818,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794217500000,
+    "exit_ms": 1794222900000,
+    "pnl": -3.3994270214419577,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794218400000,
+    "exit_ms": 1794222900000,
+    "pnl": -0.5665779544209457,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794218400000,
+    "exit_ms": 1794222900000,
+    "pnl": -2.8669463704579004,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794218400000,
+    "exit_ms": 1794222900000,
+    "pnl": -0.44409481696914727,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794218400000,
+    "exit_ms": 1794222900000,
+    "pnl": -1.1257945041638253,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794276900000,
+    "exit_ms": 1794283200000,
+    "pnl": 0.37085946360263283,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794276900000,
+    "exit_ms": 1794283200000,
+    "pnl": 0.8733142207416839,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794278700000,
+    "exit_ms": 1794284100000,
+    "pnl": -0.23787970507752684,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794278700000,
+    "exit_ms": 1794284100000,
+    "pnl": -0.6982070457576144,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794282300000,
+    "exit_ms": 1794286800000,
+    "pnl": -0.9228032913614502,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794282300000,
+    "exit_ms": 1794286800000,
+    "pnl": -4.3781889490148815,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794291300000,
+    "exit_ms": 1794295800000,
+    "pnl": -0.8821658365934703,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794291300000,
+    "exit_ms": 1794295800000,
+    "pnl": -1.9820089575411735,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794291300000,
+    "exit_ms": 1794301200000,
+    "pnl": 1.1456046845744339,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794291300000,
+    "exit_ms": 1794301200000,
+    "pnl": 3.206963432295947,
+    "exit": "FILL_TP2",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794373200000,
+    "exit_ms": 1794375900000,
+    "pnl": -1.0580716334124851,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794373200000,
+    "exit_ms": 1794375900000,
+    "pnl": -2.398733827301596,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794373200000,
+    "exit_ms": 1794375900000,
+    "pnl": -1.143250501911663,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794373200000,
+    "exit_ms": 1794375900000,
+    "pnl": -2.604070587687677,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794382200000,
+    "pnl": -0.7327203379426286,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794382200000,
+    "pnl": -1.5860149087112592,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794382200000,
+    "pnl": -0.7385728239824112,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794382200000,
+    "pnl": -1.5903140645427725,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794383100000,
+    "pnl": -0.8353082046444946,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794380400000,
+    "exit_ms": 1794383100000,
+    "pnl": -3.6040264110504032,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794387600000,
+    "exit_ms": 1794390300000,
+    "pnl": -0.831605143713903,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794390300000,
+    "exit_ms": 1794392100000,
+    "pnl": -1.029318688393292,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794390300000,
+    "exit_ms": 1794393000000,
+    "pnl": -0.8875077828153636,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794441600000,
+    "exit_ms": 1794449700000,
+    "pnl": -0.7153129644481967,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794441600000,
+    "exit_ms": 1794449700000,
+    "pnl": -1.4543117886463335,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794447000000,
+    "exit_ms": 1794449700000,
+    "pnl": -0.7929160566073771,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794447000000,
+    "exit_ms": 1794449700000,
+    "pnl": -3.2133966504614757,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794447000000,
+    "exit_ms": 1794449700000,
+    "pnl": -0.8482564279715842,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794447000000,
+    "exit_ms": 1794449700000,
+    "pnl": -2.146157726705341,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794453300000,
+    "exit_ms": 1794466800000,
+    "pnl": 0.5896376344347618,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794454200000,
+    "exit_ms": 1794467700000,
+    "pnl": 0.6302575576314602,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794460500000,
+    "exit_ms": 1794470400000,
+    "pnl": -0.5875480841817112,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794472200000,
+    "exit_ms": 1794475800000,
+    "pnl": -0.8545255950627386,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794474900000,
+    "exit_ms": 1794483900000,
+    "pnl": 1.0714116225359356,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794474900000,
+    "exit_ms": 1794488400000,
+    "pnl": 1.067570991441242,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -0.5197100627990101,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -1.8879862733319972,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -0.7389826022647911,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -1.6798278642536704,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -0.7919749764925905,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794530700000,
+    "exit_ms": 1794532500000,
+    "pnl": -1.4450971973663502,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794533400000,
+    "exit_ms": 1794537000000,
+    "pnl": 1.1184379550413888,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794533400000,
+    "exit_ms": 1794537000000,
+    "pnl": 1.8891262938094047,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794537000000,
+    "exit_ms": 1794538800000,
+    "pnl": 0.6256285313363495,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794537000000,
+    "exit_ms": 1794538800000,
+    "pnl": 1.3289560899515682,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794537000000,
+    "exit_ms": 1794539700000,
+    "pnl": 1.2363739652257242,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794537000000,
+    "exit_ms": 1794539700000,
+    "pnl": 4.21780146994147,
+    "exit": "FILL_TP2",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794537900000,
+    "exit_ms": 1794539700000,
+    "pnl": 1.357102136199423,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794537900000,
+    "exit_ms": 1794539700000,
+    "pnl": 2.355228868629967,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794539700000,
+    "exit_ms": 1794541500000,
+    "pnl": 1.5791562658444267,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794539700000,
+    "exit_ms": 1794541500000,
+    "pnl": 2.8501844798167704,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794544200000,
+    "exit_ms": 1794546900000,
+    "pnl": -0.9605979431023182,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794544200000,
+    "exit_ms": 1794546900000,
+    "pnl": -1.9287005576351233,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794556800000,
+    "exit_ms": 1794562200000,
+    "pnl": -1.1152109749868133,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794556800000,
+    "exit_ms": 1794562200000,
+    "pnl": -4.365424779092766,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794556800000,
+    "exit_ms": 1794564000000,
+    "pnl": -1.2023205902166774,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794556800000,
+    "exit_ms": 1794564000000,
+    "pnl": -2.352366372163064,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794557700000,
+    "exit_ms": 1794564000000,
+    "pnl": -1.0138126621862524,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794557700000,
+    "exit_ms": 1794564000000,
+    "pnl": -2.4719317772282263,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794566700000,
+    "exit_ms": 1794570300000,
+    "pnl": -0.193192827137977,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794566700000,
+    "exit_ms": 1794570300000,
+    "pnl": -0.33096148255604263,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794618000000,
+    "exit_ms": 1794622500000,
+    "pnl": 1.8331647938773115,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794618000000,
+    "exit_ms": 1794622500000,
+    "pnl": 3.1197959846110765,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794618900000,
+    "exit_ms": 1794622500000,
+    "pnl": 1.3877345556873935,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794618900000,
+    "exit_ms": 1794622500000,
+    "pnl": 2.36138702621,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794622500000,
+    "exit_ms": 1794623400000,
+    "pnl": 1.0790799846406045,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794622500000,
+    "exit_ms": 1794623400000,
+    "pnl": 2.331672064820663,
+    "exit": "FILL_TP2",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794623400000,
+    "exit_ms": 1794624300000,
+    "pnl": -1.1299516748728915,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794623400000,
+    "exit_ms": 1794624300000,
+    "pnl": -2.0671984129457552,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794624300000,
+    "exit_ms": 1794627900000,
+    "pnl": 0.730033094275439,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794624300000,
+    "exit_ms": 1794627900000,
+    "pnl": 2.7634237024143578,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794624300000,
+    "exit_ms": 1794628800000,
+    "pnl": 1.2795706063131107,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794624300000,
+    "exit_ms": 1794628800000,
+    "pnl": 3.0208419468629106,
+    "exit": "FILL_TP2",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794625200000,
+    "exit_ms": 1794629700000,
+    "pnl": 1.0627010664847587,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794625200000,
+    "exit_ms": 1794629700000,
+    "pnl": 1.9546108901416095,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794628800000,
+    "exit_ms": 1794636900000,
+    "pnl": -1.3580926208729056,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794628800000,
+    "exit_ms": 1794636900000,
+    "pnl": -2.674716764772593,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794641400000,
+    "exit_ms": 1794644100000,
+    "pnl": -0.726396320111359,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794641400000,
+    "exit_ms": 1794644100000,
+    "pnl": -1.7915651930231906,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794641400000,
+    "exit_ms": 1794644100000,
+    "pnl": -0.31450884209532276,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794641400000,
+    "exit_ms": 1794644100000,
+    "pnl": -0.621815191623577,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794638700000,
+    "exit_ms": 1794646800000,
+    "pnl": -0.4852828187648509,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794638700000,
+    "exit_ms": 1794646800000,
+    "pnl": -0.9564585788446772,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794704400000,
+    "exit_ms": 1794708000000,
+    "pnl": 1.3801450032146043,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794704400000,
+    "exit_ms": 1794708000000,
+    "pnl": 5.226786769599863,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794704400000,
+    "exit_ms": 1794708000000,
+    "pnl": 1.7862657929408035,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794704400000,
+    "exit_ms": 1794708000000,
+    "pnl": 3.3697662796558943,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794722400000,
+    "exit_ms": 1794730500000,
+    "pnl": 0.6503238529128156,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794722400000,
+    "exit_ms": 1794730500000,
+    "pnl": 2.7383734786868064,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794722400000,
+    "exit_ms": 1794730500000,
+    "pnl": 0.8896724304021789,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794722400000,
+    "exit_ms": 1794730500000,
+    "pnl": 2.3428446354640147,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794723300000,
+    "exit_ms": 1794730500000,
+    "pnl": -0.3464531697913742,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794723300000,
+    "exit_ms": 1794730500000,
+    "pnl": -0.7299601545336973,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794806100000,
+    "exit_ms": 1794811500000,
+    "pnl": -0.2500346368855476,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794806100000,
+    "exit_ms": 1794811500000,
+    "pnl": -1.111129532696263,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1794808800000,
+    "exit_ms": 1794814200000,
+    "pnl": -0.2389774628108667,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1794808800000,
+    "exit_ms": 1794814200000,
+    "pnl": -0.530632753445634,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794810600000,
+    "exit_ms": 1794814200000,
+    "pnl": -0.6479960199828864,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794810600000,
+    "exit_ms": 1794814200000,
+    "pnl": -1.7945865219171344,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794817800000,
+    "exit_ms": 1794824100000,
+    "pnl": 0.6625181615996524,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794817800000,
+    "exit_ms": 1794824100000,
+    "pnl": 1.4114517355818679,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794818700000,
+    "exit_ms": 1794824100000,
+    "pnl": 0.3696130052125496,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794818700000,
+    "exit_ms": 1794824100000,
+    "pnl": 1.5822349829049536,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794818700000,
+    "exit_ms": 1794824100000,
+    "pnl": 0.5405285981141377,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794818700000,
+    "exit_ms": 1794824100000,
+    "pnl": 1.4404196158536087,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794882600000,
+    "exit_ms": 1794885300000,
+    "pnl": -0.9144105659036998,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1794882600000,
+    "exit_ms": 1794885300000,
+    "pnl": -4.114847546566649,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1794883500000,
+    "exit_ms": 1794885300000,
+    "pnl": -1.0373002400447973,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1794883500000,
+    "exit_ms": 1794885300000,
+    "pnl": -2.3283285963595453,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794884400000,
+    "exit_ms": 1794885300000,
+    "pnl": -0.9325077415298387,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794884400000,
+    "exit_ms": 1794885300000,
+    "pnl": -2.608226693951988,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1794897000000,
+    "exit_ms": 1794910500000,
+    "pnl": 0.6462012458829491,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794912300000,
+    "exit_ms": 1794914100000,
+    "pnl": -0.6727242879607884,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1794977100000,
+    "exit_ms": 1794978900000,
+    "pnl": -0.8976941678584514,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1794977100000,
+    "exit_ms": 1794978900000,
+    "pnl": -2.2591143285056607,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795058100000,
+    "pnl": -0.5934380166834033,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795058100000,
+    "pnl": -2.327659793593155,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795058100000,
+    "pnl": -0.5764581976255563,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795058100000,
+    "pnl": -1.1299890805728234,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795059000000,
+    "pnl": -0.47132036257378956,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795051800000,
+    "exit_ms": 1795059000000,
+    "pnl": -0.9250541444545273,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1795135500000,
+    "exit_ms": 1795136400000,
+    "pnl": -1.1429801502377583,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1795135500000,
+    "exit_ms": 1795136400000,
+    "pnl": -2.1096147915816914,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -0.7039299436032148,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -2.5341477969715736,
+    "exit": "FILL_STOP",
+    "lev": 40,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -0.6106282629819618,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "ETH",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -1.3711913120733494,
+    "exit": "FILL_STOP",
+    "lev": 25,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -0.44956626576553055,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795140000000,
+    "exit_ms": 1795142700000,
+    "pnl": -0.8105816003954263,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1795149000000,
+    "exit_ms": 1795153500000,
+    "pnl": -0.93654058119029,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1795149000000,
+    "exit_ms": 1795153500000,
+    "pnl": -1.0071645876218882,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1795149000000,
+    "exit_ms": 1795162500000,
+    "pnl": -0.7689654492059219,
+    "exit": "FILL_TIMEOUT",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795165200000,
+    "exit_ms": 1795169700000,
+    "pnl": -0.4017735957366909,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1795166100000,
+    "exit_ms": 1795170600000,
+    "pnl": 0.35686475781952176,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "ETH",
+    "entry_ms": 1795167000000,
+    "exit_ms": 1795170600000,
+    "pnl": -0.7656322934607882,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795224600000,
+    "exit_ms": 1795230000000,
+    "pnl": 1.2269956087361618,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795224600000,
+    "exit_ms": 1795230000000,
+    "pnl": 2.112646574440458,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "BTC",
+    "entry_ms": 1795219200000,
+    "exit_ms": 1795231800000,
+    "pnl": 1.5622599652379205,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "BTC",
+    "entry_ms": 1795219200000,
+    "exit_ms": 1795231800000,
+    "pnl": 5.387891684991267,
+    "exit": "FILL_TP2",
+    "lev": 40,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "SOL",
+    "entry_ms": 1795230900000,
+    "exit_ms": 1795231800000,
+    "pnl": 1.2256564641728256,
+    "exit": "FILL_TP2",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "SOL",
+    "entry_ms": 1795230900000,
+    "exit_ms": 1795231800000,
+    "pnl": 2.2334184458260378,
+    "exit": "FILL_TP2",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795233600000,
+    "exit_ms": 1795235400000,
+    "pnl": 0.7409648073448637,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": true
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795233600000,
+    "exit_ms": 1795235400000,
+    "pnl": 1.4610573665955058,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": true
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795241700000,
+    "exit_ms": 1795242600000,
+    "pnl": -2.0478307019709487,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795241700000,
+    "exit_ms": 1795242600000,
+    "pnl": -4.109784374300317,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   },
+   {
+    "acct": "5x",
+    "coin": "XRP",
+    "entry_ms": 1795249800000,
+    "exit_ms": 1795253400000,
+    "pnl": -1.8129285417734584,
+    "exit": "FILL_STOP",
+    "lev": 5,
+    "tp1": false
+   },
+   {
+    "acct": "40x",
+    "coin": "XRP",
+    "entry_ms": 1795249800000,
+    "exit_ms": 1795253400000,
+    "pnl": -3.4575137189536673,
+    "exit": "FILL_STOP",
+    "lev": 20,
+    "tp1": false
+   }
+  ]
+ },
+ "all_hours_all_gates": {
+  "signals": 1986,
+  "gated": {
+   "total": 730,
+   "reasons": {
+    "squeeze: rsi oversold": 301,
+    "squeeze: funding/premium": 182,
+    "score too low": 308,
+    "macro risk-on": 256
+   }
+  },
+  "expired_unfilled": 17,
+  "accounts": {
+   "5x": {
+    "trades": 340,
+    "wins": 136,
+    "win_rate": 0.4,
+    "final_equity": 120.06082047542372,
+    "pnl": -29.939179524576275,
+    "max_dd_mtm": 0.3270855992937326,
+    "biggest_loss": -2.0054617908956875,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 258,
+     "FILL_TP2": 53,
+     "FILL_TIMEOUT": 29,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     5
+    ]
+   },
+   "40x": {
+    "trades": 244,
+    "wins": 94,
+    "win_rate": 0.38524590163934425,
+    "final_equity": 48.77723542639301,
+    "pnl": -101.22276457360698,
+    "max_dd_mtm": 0.8255557179881863,
+    "biggest_loss": -8.083638719602606,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 192,
+     "FILL_TP2": 28,
+     "FILL_TIMEOUT": 24,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     20,
+     25,
+     40
+    ]
+   }
+  }
+ },
+ "overnight_no_macro_etf": {
+  "signals": 1986,
+  "gated": {
+   "total": 1422,
+   "reasons": {
+    "outside session": 1089,
+    "score too low": 419,
+    "squeeze: rsi oversold": 301,
+    "squeeze: funding/premium": 182
+   }
+  },
+  "expired_unfilled": 7,
+  "accounts": {
+   "5x": {
+    "trades": 175,
+    "wins": 64,
+    "win_rate": 0.3657142857142857,
+    "final_equity": 127.33741975692163,
+    "pnl": -22.662580243078366,
+    "max_dd_mtm": 0.20334166071487747,
+    "biggest_loss": -2.5870488968538536,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 137,
+     "FILL_TP2": 24,
+     "FILL_TIMEOUT": 14,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     5
+    ]
+   },
+   "40x": {
+    "trades": 152,
+    "wins": 58,
+    "win_rate": 0.3815789473684211,
+    "final_equity": 69.00025124075326,
+    "pnl": -80.99974875924674,
+    "max_dd_mtm": 0.6571582221759178,
+    "biggest_loss": -15.857550383480636,
+    "liquidations": 0,
+    "blown": false,
+    "exits": {
+     "FILL_STOP": 121,
+     "FILL_TP2": 21,
+     "FILL_TIMEOUT": 10,
+     "LIQUIDATED": 0
+    },
+    "lev_used": [
+     20,
+     25,
+     40
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "engine": "desk_v2",
+ "mode": "live",
+ "pass_time_cst": "2026-12-20 04:35:15 CST",
+ "loaded": {
+  "positions": [],
+  "orders": []
+ },
+ "roles": {
+  "Macro Scout v2": [
+   -1,
+   "NQ +1.92%, VIX 17.39 (-14.7%), VIX/VIX3M 0.857, DXY +0.23% (closed daily 2026-12-18); hard veto NQ >= +1.0%",
+   "BLOCK"
+  ],
+  "Macro sources": {
+   "vix": "CBOE VIX",
+   "vix3m": "CBOE VIX3M",
+   "vvix": "CBOE VVIX",
+   "nq": "Yahoo ^IXIC",
+   "dxy": "Yahoo DX-Y.NYB"
+  },
+  "Entry window": [
+   "CLOSED",
+   "outside 19:00-03:30 CST"
+  ],
+  "News Filter v2": "6 feeds ok, 172 headlines total",
+  "ETF Flows": "dropped in v2"
+ },
+ "signals": [
+  {
+   "coin": "BTC",
+   "regime_trigger_now": false,
+   "why_not": [
+    "coin 1h EMA20/EMA50 trend not down",
+    "no 15m EMA20 pullback rejection (retest=False (upper wick 0.00), anti_exhaustion=True)"
+   ],
+   "last_decision": {
+    "coin": "BTC",
+    "decision_ms": 1797762600000,
+    "notes": [],
+    "blocks": [],
+    "close": 46347.0,
+    "stop_pct": 0.01,
+    "rsi": 39.9,
+    "trigger": false,
+    "result": "no trigger: coin 1h EMA20/EMA50 trend not down; no 15m EMA20 pullback rejection (retest=False (upper wick 0.00), anti_exhaustion=True)"
+   }
+  },
+  {
+   "coin": "ETH",
+   "regime_trigger_now": false,
+   "why_not": [
+    "coin 1h EMA20/EMA50 trend not down",
+    "alt not weaker than BTC by 0.5% over 4h",
+    "no 15m EMA20 pullback rejection (retest=False (upper wick 0.00), anti_exhaustion=True)"
+   ],
+   "last_decision": {
+    "coin": "ETH",
+    "decision_ms": 1797762600000,
+    "notes": [],
+    "blocks": [],
+    "close": 1550.2,
+    "stop_pct": 0.01,
+    "rsi": 51.1,
+    "trigger": false,
+    "result": "no trigger: coin 1h EMA20/EMA50 trend not down; alt not weaker than BTC by 0.5% over 4h; no 15m EMA20 pullback rejection (retest=False (upper wick 0.00), anti_exhaustion=True)"
+   }
+  },
+  {
+   "coin": "SOL",
+   "regime_trigger_now": false,
+   "why_not": [
+    "coin 1h EMA20/EMA50 trend not down",
+    "alt not weaker than BTC by 0.5% over 4h",
+    "SOL 4h gate failed",
+    "no 15m EMA20 pullback rejection (retest=False (upper wick 0.01), anti_exhaustion=True)"
+   ],
+   "last_decision": {
+    "coin": "SOL",
+    "decision_ms": 1797762600000,
+    "notes": [],
+    "blocks": [],
+    "close": 59.687,
+    "stop_pct": 0.01,
+    "rsi": 52.9,
+    "trigger": false,
+    "result": "no trigger: coin 1h EMA20/EMA50 trend not down; alt not weaker than BTC by 0.5% over 4h; SOL 4h gate failed; no 15m EMA20 pullback rejection (retest=False (upper wick 0.01), anti_exhaustion=True)"
+   }
+  },
+  {
+   "coin": "XRP",
+   "regime_trigger_now": false,
+   "why_not": [
+    "coin 1h EMA20/EMA50 trend not down",
+    "alt not weaker than BTC by 0.5% over 4h"
+   ],
+   "last_decision": {
+    "coin": "XRP",
+    "decision_ms": 1797762600000,
+    "notes": [],
+    "blocks": [],
+    "close": 0.78159,
+    "stop_pct": 0.01,
+    "rsi": 44.2,
+    "trigger": false,
+    "result": "no trigger: coin 1h EMA20/EMA50 trend not down; alt not weaker than BTC by 0.5% over 4h"
+   }
+  }
+ ],
+ "events": [],
+ "skipped": [],
+ "notes": [],
+ "cursor_from_cst": "2026-12-20 04:04:00 CST",
+ "open_positions": [],
+ "pending_orders": [],
+ "accounts": {
+  "5x": {
+   "equity": 129.7733,
+   "mtm": 129.7733
+  },
+  "40x": {
+   "equity": 53.8807,
+   "mtm": 53.8807
+  }
+ },
+ "hl_http": {
+  "n": 9,
+  "ok": 9,
+  "retries": 0,
+  "r429": 0,
+  "r5xx": 0,
+  "net": 0,
+  "failed": 0,
+  "cache_hits": 4
+ },
+ "status": "ok"
+}

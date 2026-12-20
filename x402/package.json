@@ -1,0 +1,32 @@
+{
+  "name": "paper-desk-x402",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paper Desk read-only x402 data endpoints (prepare only; not deployed). Paper/simulated, not financial advice.",
+  "scripts": {
+    "dev": "next dev -p 3403",
+    "build": "next build",
+    "start": "next start -p 3403",
+    "snapshot": "python3 snapshot.py",
+    "test": "vitest run",
+    "test:local": "node scripts/test-local.mjs",
+    "test:production-local": "node scripts/test-production-local.mjs"
+  },
+  "dependencies": {
+    "@payai/facilitator": "2.4.6",
+    "@x402/core": "2.28.0",
+    "@x402/evm": "2.28.0",
+    "@x402/extensions": "2.28.0",
+    "@x402/next": "2.28.0",
+    "@x402/svm": "2.28.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
