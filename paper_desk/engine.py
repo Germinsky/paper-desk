@@ -7,16 +7,17 @@ callers persist those events (store.py) and the state.
 Timeline convention (identical in live and backtest):
   * execution bars are 1m candles keyed by open time t; a bar is processed once it has closed.
   * a 15m signal bar opening at T is evaluated at decision time T + 15m (its close).
-  * an order placed at decision time D can fill on 1m bars with t >= D and t < D + TTL.
+  * an order placed at D can fill only on full minutes inside [D, D + TTL].
   * legacy (v1) positions/orders carried over at cutover keep v1 management rules.
 """
 from __future__ import annotations
 
-from .config import BAR15_MS, MIN_MS, liq_price_short
-from .risk import daily_loss_hit, in_cooldown, locked_margin, size_order, cooldown_until
-from .signals import entry_window_open
+import math
 
-HOUR_MS = 3_600_000
+from .config import BAR15_MS, HOUR_MS, MIN_MS, liq_price_short
+from .risk import (cooldown_until, daily_loss_hit, entry_limit, in_cooldown, locked_margin,
+                   price_tick, size_order)
+from .signals import entry_window_open
 
 
 def new_state(cfg, created=""):
@@ -81,7 +82,7 @@ def manage_bar(state, p, bar, cfg, stop_slip):
     legacy = is_legacy(p)
     adverse = min(p["stop"], p["liq_px"])
     if h >= adverse:
-        if p["liq_px"] <= p["stop"]:
+        if p["liq_px"] <= p["stop"] or o >= p["liq_px"]:
             locked = p.get("margin_locked", p["margin"] * p["size_open"] / p["size"])
             loss = -locked
             if not legacy and p.get("funding", 0.0) < 0:
@@ -106,6 +107,11 @@ def manage_bar(state, p, bar, cfg, stop_slip):
         for e in ev:
             book(state, p, e, cfg)
         return ev
+    # This limit was posted at a prior close. The whole remainder is covered
+    # before any lower target. A mere touch does not qualify as a maker fill.
+    if "cover_limit" in p and l < p["cover_limit"]:
+        return timeout_close(state, p, t + MIN_MS, p["cover_limit"], cfg.maker_slip,
+                             cfg, "resting cover traded through", maker=True)
     if not p["tp1_done"] and l < p["tp1"]:
         sz = round(p["size"] * cfg.tp1_frac, 8)
         fill = p["tp1"] * (1 + cfg.maker_slip)
@@ -137,6 +143,15 @@ def manage_bar(state, p, bar, cfg, stop_slip):
         if legacy or cfg.trail_before_tp1 or p["tp1_done"]:   # v2: fixed stop until TP1
             p["stop"] = min(p["stop"], p["low_since"] * (1 + p["stop_pct"]))
     p["checked_ms"] = t + MIN_MS
+    lead = p.get("passive_exit_min", 0) * MIN_MS
+    left = p["entry_ms"] + cfg.max_hold_h * HOUR_MS - p["checked_ms"]
+    if p["status"] == "open" and 0 < left <= lead and "cover_limit" not in p:
+        # One reduce-only bid just below the last trade, never on this candle.
+        px = float(bar["c"])
+        tick = price_tick(px, p["sz_decimals"])
+        bid = round((math.ceil(px / tick - 1e-9) - 1) * tick, 6)
+        if bid > (p["tp2"] if p["tp1_done"] else p["tp1"]):
+            p["cover_limit"] = bid
     for e in ev:
         book(state, p, e, cfg)
     return ev
@@ -148,7 +163,7 @@ def process_order_bar(state, o, bar, cfg):
     t = int(bar["t"])
     if t < first_eligible_bar(o):
         return [], None
-    if t >= o["expires_ms"]:
+    if t + MIN_MS > o["expires_ms"]:
         return [], "expired"
     if float(bar["h"]) > o["order_px"]:
         e = fill_entry(o, t, cfg)
@@ -157,7 +172,11 @@ def process_order_bar(state, o, bar, cfg):
             state["orders"].remove(o)
         state["positions"].append(o)
         evs = [e]
-        evs += manage_bar(state, o, bar, cfg, cfg.hist_stop_slip)   # entry candle is managed
+        # If the ask was crossed intrabar the low might predate the fill.
+        # Only the close proves a subsequent drop. Keep the full adverse high.
+        if float(bar["o"]) <= o["order_px"]:
+            bar = dict(bar, l=min(o["entry_px"], float(bar["c"])))
+        evs += manage_bar(state, o, bar, cfg, cfg.hist_stop_slip)
         if o["status"] == "closed":
             evs += close_position(state, o, cfg)
         return evs, "filled"
@@ -176,7 +195,7 @@ def apply_funding(p, rows, upto_ms, fetch_ok=True):
         t = int(r["time"])
         if t > upto_ms:
             break
-        if t <= p["funding_until"]:
+        if t <= p["funding_until"] or t == seen_max:
             continue
         amt += float(r["fundingRate"]) * p["size_open"] * p["entry_px"]
         seen_max = t
@@ -191,13 +210,13 @@ def timeout_due(p, at_ms, cfg) -> bool:
     return p["status"] == "open" and at_ms - p["entry_ms"] >= cfg.max_hold_h * HOUR_MS
 
 
-def timeout_close(state, p, at_ms, ref_px, slip, cfg, src):
+def timeout_close(state, p, at_ms, ref_px, slip, cfg, src, *, maker=False):
     fill = ref_px * (1 + slip)
-    fee = fill * p["size_open"] * cfg.fee_taker
+    fee = fill * p["size_open"] * (cfg.fee_maker if maker else cfg.fee_taker)
     p["fees"] = p.get("fees", 0.0) + fee
     e = {"event": "FILL_TIMEOUT", "price": fill, "size": p["size_open"], "fee": fee, "slip": slip,
          "pnl": (p["entry_px"] - fill) * p["size_open"] - fee, "ts": at_ms,
-         "why": "max hold {:g}h ({})".format(cfg.max_hold_h, src)}
+         "why": "max hold {:g}h ({})".format(cfg.max_hold_h, src), "maker": maker}
     book(state, p, e, cfg)
     p["status"] = "closed"
     p["size_open"] = 0.0
@@ -224,7 +243,8 @@ def close_position(state, p, cfg):
     if p.get("exit_evt") in ("FILL_STOP", "LIQUIDATED"):
         state.setdefault("cooldown", {})["{}:{}".format(p["acct"], p["coin"])] = cooldown_until(xt, cfg)
     rec = {k: p[k] for k in ("id", "acct", "coin", "entry_px", "entry_ms", "size", "lev", "margin", "stop", "tp1", "tp2",
-                             "liq_px", "exit_ms", "realized", "funding", "fees", "strategy") if k in p}
+                             "liq_px", "exit_ms", "realized", "funding", "fees", "strategy", "entry_model",
+                             "planned_stop_loss") if k in p}
     rec["exit"] = p.get("exit_evt", "closed")
     state["closed"].append(rec)
     state["closed"] = state["closed"][-200:]
@@ -250,9 +270,14 @@ def evaluate_coin(state, coin, decision_ms, sig, ctx, marks, cfg):
         rep["result"] = "no trigger: " + "; ".join(sig.get("reasons") or [])
         return [], rep
     blocks, notes, score = rep["blocks"], rep["notes"], 0
+    placed_ms = max(decision_ms, ctx.get("placed_ms", decision_ms))
     ok_win, wdet = entry_window_open(decision_ms, cfg)
     if not ok_win:
         blocks.append("Session: " + wdet)
+    if placed_ms - decision_ms >= BAR15_MS or not entry_window_open(placed_ms, cfg)[0]:
+        blocks.append("Signal expired before placement")
+    if ctx.get("order_px") is None:
+        blocks.append("No executable ask")
     m_score, m_block, m_det = ctx["macro"]
     score += m_score
     notes.append("macro {:+d} ({})".format(m_score, m_det))
@@ -284,8 +309,8 @@ def evaluate_coin(state, coin, decision_ms, sig, ctx, marks, cfg):
     rep["result"] = "PASSED"
     rep["orders"] = []
     evs = []
-    px = ctx["order_px"]
     info = ctx["info"]
+    px = entry_limit(ctx["order_px"], lv, info, cfg)
     nid = state["next_id"]
     for acct, lev_req in cfg.accounts:
         a = state["accounts"][acct]
@@ -294,11 +319,12 @@ def evaluate_coin(state, coin, decision_ms, sig, ctx, marks, cfg):
         if a.get("blown"): why = "account blown"
         elif any(x["coin"] == coin for x in mine): why = "already in coin"
         elif len(mine) >= cfg.max_open: why = "max open"
-        elif in_cooldown(state, acct, coin, decision_ms): why = "cooldown after stop"
-        elif daily_loss_hit(state, acct, decision_ms, marks, cfg): why = "daily loss limit hit"
-        elif a["equity"] - locked_margin(state, acct) < cfg.margin_frac * a["equity"]: why = "insufficient free margin"
-        o = None if why else size_order(acct, lev_req, info, coin, px, lv["stop_pct"], a["equity"], decision_ms,
+        elif in_cooldown(state, acct, coin, placed_ms): why = "cooldown after stop"
+        elif daily_loss_hit(state, acct, placed_ms, marks, cfg): why = "daily loss limit hit"
+        o = None if why else size_order(acct, lev_req, info, coin, px, lv["stop_pct"], a["equity"], placed_ms,
                                         "P{}-{}".format(nid, acct), cfg)
+        if o and o["margin"] > a["equity"] - locked_margin(state, acct):
+            o, why = None, "insufficient free margin"
         if o is None:
             why = why or "below HL $10 minimum"
             rep["orders"].append("{}: gated ({})".format(acct, why))
@@ -310,7 +336,7 @@ def evaluate_coin(state, coin, decision_ms, sig, ctx, marks, cfg):
         rep["orders"].append("{}: post-only sell {} {} @ {} ({}x, margin {:.2f})".format(
             acct, o["size"], coin, px, o["lev"], o["margin"]))
         evs.append({"event": "ORDER_PLACED", "price": px, "size": o["size"], "fee": 0.0, "slip": 0.0, "pnl": 0.0,
-                    "ts": decision_ms, "acct": acct, "coin": coin, "pos_id": o["id"],
+                    "ts": placed_ms, "acct": acct, "coin": coin, "pos_id": o["id"],
                     "why": "lev {}x (requested {}x) margin {:.2f} stop {:.2%}; score {}: ".format(
                         o["lev"], lev_req, o["margin"], o["stop_pct"], score) + "; ".join(notes)})
     state["next_id"] = nid + 1
@@ -342,7 +368,7 @@ def _bars_index(bars):
     return {int(b["t"]): b for b in bars}
 
 
-def drive(state, until_ms, mv: MarketView, cfg, log=None):
+def drive(state, until_ms, mv: MarketView, cfg, log=None, *, on_minute=None):
     """Advance the desk from its cursor to until_ms (exclusive of bars not yet closed at until_ms).
     Processes 1m execution bars minute by minute and evaluates every 15m decision time crossed.
     Returns the list of journal events in order."""
@@ -368,10 +394,6 @@ def drive(state, until_ms, mv: MarketView, cfg, log=None):
         rows, ok = mv.funding_rows(coin, frm, until_ms)
         return rows or [], ok
 
-    # minute loop
-    m = cursor - cursor % MIN_MS
-    if m < cursor:
-        m += MIN_MS          # first minute boundary strictly after the cursor... see below
     # We step over minute CLOSES: a bar opening at t closes at t + 1m. Process bars with cursor < close <= until.
     t = cursor - cursor % MIN_MS
     while t + MIN_MS <= until_ms:
@@ -415,6 +437,8 @@ def drive(state, until_ms, mv: MarketView, cfg, log=None):
         if close % BAR15_MS == 0:
             _decide(state, close, mv, cfg, log)
         state["v2_cursor_ms"] = close
+        if on_minute is not None:
+            on_minute(state, close)
         t += MIN_MS
     # funding up to until_ms for still-open positions (reporting/MTM consistency)
     for p in state["positions"]:

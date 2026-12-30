@@ -1,4 +1,4 @@
-"""Pure signal logic for I6_PULLBACK_SOLG plus the live-only whale/L2/CVD and news filters.
+"""Pure rebound and original pullback signals plus the live-only whale/L2/CVD and news filters.
 No network, no clock: callers pass timestamps and already-fetched data."""
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import math
 import re
 from datetime import datetime, timedelta
 
-from .config import CST, ET, HOUR_MS, H4_MS
+from .config import BAR15_MS, CST, ET, HOUR_MS, H4_MS
 from .indicators import htf_features, trigger_and_levels
 
 
@@ -114,14 +114,38 @@ def pullback_trigger(c15, lv, cfg) -> tuple[bool, str]:
     return retest and anti, f"retest={retest} (upper wick {uwick:.2f}), anti_exhaustion={anti}"
 
 
+def rebound_trigger(lv):
+    """Sell into a rebound inside a declining 15m EMA band."""
+    return lv["ema20"] < lv["close"] < lv["ema50"]
+
+
 def regime_and_trigger(coin, c15_by_coin, cfg):
-    """Evaluate I6 regime + trigger on closed 15m bars (each list ends with the bar being evaluated)."""
+    """Evaluate the selected paper model on closed 15m bars."""
     c15 = c15_by_coin.get(coin) or []
     btc15 = c15_by_coin.get("BTC") or []
     reasons = []
     if len(c15) < 101 or len(btc15) < 101:
         return {"trigger": False, "reasons": ["warmup: <101 closed 15m bars"], "levels": None}
     lv = trigger_and_levels(c15[-400:], cfg)
+    if int(btc15[-1]["t"]) != int(c15[-1]["t"]):
+        return {"trigger": False, "reasons": ["stale BTC candle"], "levels": lv}
+    if cfg.entry_model == "rebound":
+        if not rebound_trigger(lv):
+            return {"trigger": False, "reasons": ["15m close outside EMA20 < close < EMA50"], "levels": lv}
+        decision = int(c15[-1]["t"]) + BAR15_MS
+        last_hour = decision - decision % HOUR_MS - HOUR_MS
+        if not {last_hour + i * BAR15_MS for i in range(4)}.issubset(
+                {int(b["t"]) for b in btc15[-7:]}):
+            return {"trigger": False, "reasons": ["incomplete BTC hour"], "levels": lv}
+        b1 = htf_features(btc15[-1200:], HOUR_MS)
+        if b1 is None:
+            return {"trigger": False, "reasons": ["warmup: <50 closed 1h bars"], "levels": lv}
+        if b1[0] >= b1[1]:
+            reasons.append("BTC 1h close >= BTC 1h EMA20")
+        return {"trigger": not reasons, "reasons": reasons, "levels": lv,
+                "btc_1h": {"close": b1[0], "ema20": b1[1]}}
+    if cfg.entry_model != "pullback":
+        raise ValueError(f"Unknown entry model {cfg.entry_model!r}")
     b1 = htf_features(btc15[-1200:], HOUR_MS)
     c1 = htf_features(c15[-1200:], HOUR_MS)
     if b1 is None or c1 is None:

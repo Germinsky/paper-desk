@@ -19,6 +19,7 @@
 .badge-paper{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;color:#b45309;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:7px;padding:3px 8px;transform:translateY(2px)}
 .sub{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:#6b7079;margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green2);display:inline-block;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+#lastpass{white-space:normal;line-height:1.45}
 .dot.stale{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
 .hlmark{width:17px;height:17px;border-radius:4px;background:#0f3d33;display:inline-grid;place-items:center;vertical-align:-3px}
 .bal{margin-left:auto;text-align:right;flex:none;white-space:nowrap}
@@ -193,12 +194,26 @@ function header(){
     <button class="replaybtn" id="replaybtn"></button></div></div>`);
   return el;
 }
+// The market feed can be current even when the paper engine has stopped.
+function deskStale(){
+  return !D.sample && (!D.last_pass_ms || Date.now()-D.last_pass_ms>45*60000);
+}
+function chartPosition(){return REPLAY || !deskStale() ? CH.pos : null}
+let wasStale;
 function updateHeader(first){
-  const a=D["5x"],s=D["40x"],stale=!D.last_pass_ms||(Date.now()-D.last_pass_ms)>45*60000;
+  const a=D["5x"],s=D["40x"],stale=deskStale();
+  wasStale=stale;
   document.getElementById("hdot").className="dot"+(stale?" stale":"");
   document.getElementById("sesslabel").textContent=D.session.label;
   document.getElementById("levlabel").textContent=`${D.lev_main}x (40x shadow)`;
-  document.getElementById("lastpass").textContent=`last pass ${D.last_pass_ms?hm(D.last_pass_ms):"none yet"} CST${stale?" · stale":""} · simulated fills only · no real orders`;
+  const stamp=D.last_pass_ms?new Date(D.last_pass_ms).toLocaleString("en-US",{
+    timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"
+  }):"no pass recorded";
+  const status=document.getElementById("lastpass");
+  status.style.color=stale?"#92400e":"#697386";
+  status.textContent=stale?`STALE · ${stamp} · Current positions unknown. Paper P&L frozen.`:`Last pass ${stamp} · simulated fills only · no real orders`;
+  const foot=document.querySelector(".foot");
+  if(foot)foot.textContent=`PAPER TRADING ONLY · built ${D.generated_cst} CT · checking for updates every 30s · market prices refresh independently`;
   const mult=a.mult==null?"n/a":a.mult.toFixed(2).replace(/0$/,"")+"×";
   document.getElementById("balmeta").innerHTML=`<b class="${a.mult>=1?"g":"r"}">${mult}</b> from $${D.start_balance} · ${a.trades} trades · <b class="g">${a.wins}W</b>/<b class="r">${a.losses}L</b>`;
   document.getElementById("shadowline").innerHTML=`40x shadow <b style="color:#6b7079">${fmt$(s.mtm)}</b> · ${s.wins}W/${s.losses}L${s.blown?" · BLOWN":""}`;
@@ -216,7 +231,7 @@ function updateHeader(first){
 /* ================= hub ================= */
 const HUB={timer:null,idx:-1,focus:null,raf:null};
 function hub(){
-  const el=$(`<div class="card hub"><div class="cap">12 agents → one desk · signals</div><div class="online">${D.online}/12 online</div></div>`);
+  const el=$(`<div class="card hub"><div class="cap">12 agents → one desk · signals</div><div class="online">${D.online}/12 at last pass</div></div>`);
   const cv=document.createElement("canvas");cv.className="pts";el.appendChild(cv);
   const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","wires");svg.setAttribute("viewBox","0 0 1000 1000");svg.setAttribute("preserveAspectRatio","none");
   let g="";
@@ -227,7 +242,7 @@ function hub(){
   for(const [k,x,y,c] of ROLES){const R=D.roles[k]||{},on=R.state==="online";
     el.appendChild($(`<div class="mdot" style="position:absolute;left:${x+(50-x)*.45}%;top:${y+(52.4-y)*.45}%;width:${on?9:6}px;height:${on?9:6}px;border-radius:50%;transform:translate(-50%,-50%);background:${on?c:"#d1d5db"}"></div>`));}
   el.appendChild($(`<div class="center" id="center"><svg class="ring" viewBox="0 0 176 176"><circle cx="88" cy="88" r="84" fill="none" stroke="#22c55e" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="5 7"/><circle cx="88" cy="4" r="3" fill="#22c55e"/></svg><div class="sonar"></div><div class="sonar s2"></div><div class="inner">${appGlyph(54)}</div></div>`));
-  el.appendChild($(`<div class="cstatus"><b>DESK</b> · ${esc(D.center)}</div>`));
+  el.appendChild($(`<div class="cstatus"><b>LAST PASS</b> · ${esc(D.center)}</div>`));
   el.appendChild($(`<div class="cagent" id="cagent"></div>`));
   for(const [k,x,y,c,ic] of ROLES){const R=D.roles[k]||{reading:"no data",state:"idle"};const st=R.state,bg=st==="online"?c:"#c9cdd3";
     el.appendChild($(`<div class="chip st-${st}" data-k="${k}" title="${esc(R.detail)}" style="left:${x}%;top:${y}%;--c:${c}">
@@ -278,12 +293,12 @@ function chartCard(){
   return $(`<div class="card chart"><div class="chd" id="chd"></div><div id="chartwrap" style="position:relative"></div></div>`);
 }
 function chartHeader(){
-  const c=CH.c,pos=CH.pos,el=document.getElementById("chd");if(!el)return;
-  const st=pos&&pos.state==="open"?`<span class="r">● SHORT ${pos.lev}x</span>`:pos&&pos.state==="pending"?`<span style="color:#ca8a04">● ORDER RESTING</span>`:`<span style="color:#9aa0a8">FLAT</span>`;
+  const c=CH.c,pos=chartPosition(),el=document.getElementById("chd");if(!el)return;
+  const st=!REPLAY&&deskStale()?`<span style="color:#92400e">DESK STALE</span>`:pos&&pos.state==="open"?`<span class="r">● SHORT ${pos.lev}x</span>`:pos&&pos.state==="pending"?`<span style="color:#ca8a04">● ORDER RESTING</span>`:`<span style="color:#9aa0a8">FLAT</span>`;
   let ohlc="";
   if(c.length){const o=c[0][1],h=Math.max(...c.map(x=>x[2])),l=Math.min(...c.map(x=>x[3])),cl=c[c.length-1][4],ch=cl/o-1;
     ohlc=`<span class="ohlc">O <b>${fpx(o)}</b>H <b>${fpx(h)}</b>L <b>${fpx(l)}</b>C <b>${fpx(cl)}</b><span class="${ch>=0?"g":"r"}">${pct(ch,2)}</span></span>`;}
-  const badge=REPLAY?`<span class="livebadge" style="color:#d97706">REPLAY · logged candles</span>`:CH.live?`<span class="livebadge on">LIVE · HL API</span>`:`<span class="livebadge" title="${esc(CH.err||"")}">${CH.err?"embedded candles (live fetch failed)":"embedded candles"}</span>`;
+  const badge=REPLAY?`<span class="livebadge" style="color:#d97706">REPLAY · logged candles</span>`:CH.live?`<span class="livebadge on">LIVE PRICE · HL</span>`:`<span class="livebadge" title="${esc(CH.err||"")}">${CH.err?"embedded candles (live fetch failed)":"embedded candles"}</span>`;
   el.innerHTML=`${coinIc(CH.coin)}<span class="sym">${CH.coin}-PERP</span><span>1m · HYPERLIQUID</span>${ohlc}${badge}<span class="state">${st}</span>`;
 }
 function livePnl(pos,px){ // unrealized (paper) from a real price; realized shown separately
@@ -296,7 +311,7 @@ function drawChart(panBars){
   chartHeader();
   const c=CH.c;
   if(!c.length){wrap.innerHTML=`<div class="empty" style="position:relative;inset:auto;height:340px">no data · ${esc(D.candles_error||"no candles returned")}</div>`;return}
-  const W=wrap.clientWidth||1000,H=354,R=74,VB=56,top=8,bot=24;const pw=W-R,ph=H-top-bot;const pos=CH.pos;
+  const W=wrap.clientWidth||1000,H=354,R=74,VB=56,top=8,bot=24;const pw=W-R,ph=H-top-bot;const pos=chartPosition();
   let lo=Math.min(...c.map(x=>x[3])),hi=Math.max(...c.map(x=>x[2]));
   const lv=[];if(pos&&pos.state!=="pending"){for(const k of ["sl","tp1","entry"]) if(pos[k]!=null) lv.push(pos[k]);}
   if(pos&&pos.state==="pending") lv.push(pos.order_px);
@@ -358,16 +373,16 @@ function drawChart(panBars){
 }
 async function fetchLive(){
   if(REPLAY||D.sample)return;
-  const now=Date.now();
+  const now=Date.now(),coin=CH.coin;
   try{
     const r=await fetch(HL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"candleSnapshot",req:{coin:CH.coin,interval:"1m",startTime:now-90*60000,endTime:now}})});
     if(!r.ok)throw new Error("HTTP "+r.status);
     const raw=await r.json();if(!Array.isArray(raw)||!raw.length)throw new Error("empty");
     const nc=raw.map(k=>[+k.t,+k.o,+k.h,+k.l,+k.c,+k.v]).slice(-90);
-    if(REPLAY)return;
+    if(REPLAY||CH.coin!==coin)return;
     const lastOld=CH.c.length?CH.c[CH.c.length-1][0]:0, added=nc.filter(k=>k[0]>lastOld).length;
     CH.c=nc;CH.live=true;CH.err=null;CH.wait=6000;drawChart(lastOld&&added<10?added:0);
-  }catch(e){CH.live=false;CH.err="Hyperliquid fetch failed: "+(e.message||e);CH.wait=Math.min(60000,(CH.wait||6000)*2);chartHeader()}
+  }catch(e){if(REPLAY||CH.coin!==coin)return;CH.live=false;CH.err="Hyperliquid fetch failed: "+(e.message||e);CH.wait=Math.min(60000,(CH.wait||6000)*2);chartHeader()}
 }
 function startLive(){clearTimeout(CH.timer);if(D.sample)return;CH.wait=6000;
   const loop=async()=>{if(REPLAY)return;if(!document.hidden)await fetchLive();if(!REPLAY)CH.timer=setTimeout(loop,CH.wait)};loop();}
@@ -407,7 +422,7 @@ function drawEquity(fromIdx,upto){ // fromIdx: points already shown (animate the
 /* ================= fills ================= */
 let TAB="fills";const SHOWN=new Set();
 function fillsCard(){
-  const el=$(`<div class="card fills"><div class="fhd"><span class="cap">Fills · live</span><div class="tabs"><span class="tab" data-t="fills">5x</span><span class="tab" data-t="shadow">40x</span><span class="tab" data-t="gated">gated</span></div><span class="cnt" id="fcnt"></span></div><div class="flist" id="flist"></div></div>`);
+  const el=$(`<div class="card fills"><div class="fhd"><span class="cap">Paper fills</span><div class="tabs"><span class="tab" data-t="fills">5x</span><span class="tab" data-t="shadow">40x</span><span class="tab" data-t="gated">gated</span></div><span class="cnt" id="fcnt"></span></div><div class="flist" id="flist"></div></div>`);
   el.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{TAB=t.dataset.t;syncFills(false,true)});return el;
 }
 function fillItems(upto){
@@ -443,14 +458,17 @@ let pollFails=0;
 async function poll(){
   if(REPLAY||D.sample)return;
   try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const nd=await r.json();pollFails=0;
-    if(nd.generated_ms!==D.generated_ms)applyData(nd);}
+    if(REPLAY)return;
+    // A lagging replica must never roll back the account, even after a rebuild.
+    const delta=(nd.last_pass_ms||0)-(D.last_pass_ms||0);
+    if(delta>0 || (delta===0 && nd.generated_ms>D.generated_ms))applyData(nd);}
   catch(e){if(++pollFails>=2)location.reload()}
 }
 function applyData(nd){
   const old=D;D=nd;
   updateHeader(false);
   const h=document.querySelector(".hub");h.replaceWith(hub());startHub();
-  CH.pos=D.position;if(D.coin!==CH.coin){CH.coin=D.coin;CH.c=D.candles||[];CH.live=false}
+  CH.pos=D.position;if(!CH.live||D.coin!==CH.coin){CH.coin=D.coin;CH.c=D.candles||[];CH.live=false}
   drawChart(0);if(D.coin!==old.coin)fetchLive();
   const oldN=(old.equity||[]).length;drawEquity(oldN&&D.equity.length>=oldN?oldN:0);
   syncFills(true,false);
@@ -494,7 +512,7 @@ function replayChart(t){
 }
 function endReplay(){
   if(!REPLAY)return;REPLAY=null;document.querySelector(".replaybar")?.remove();
-  CH.coin=D.coin;CH.c=D.candles||[];CH.pos=D.position;drawChart(0);startLive();
+  CH.coin=D.coin;CH.c=D.candles||[];CH.pos=D.position;CH.live=false;drawChart(0);startLive();
   updateHeader(false);ODO.set(fmt$(D["5x"].mtm),false);drawEquity(0);syncFills(false,true);
 }
 
@@ -505,12 +523,16 @@ function boot(){
   if(D.sample){document.body.appendChild($(`<div class="sample-banner">SAMPLE DATA · SYNTHETIC · NOT REAL FILLS</div>`));document.body.appendChild($(`<div class="sample-wm">SAMPLE DATA</div>`));app.style.paddingTop="58px"}
   app.appendChild(header());app.appendChild(hub());app.appendChild(chartCard());
   const b=$(`<div class="bottom"></div>`);b.appendChild(equityCard());b.appendChild(fillsCard());app.appendChild(b);
-  app.appendChild($(`<div class="foot">PAPER TRADING ONLY · simulated on public Hyperliquid data · built ${D.generated_cst} CST · data refresh every 30s · chart live from the HL public API</div>`));
+  app.appendChild($('<div class="foot"></div>'));
   ODO=new Odo(document.getElementById("odo"));updateHeader(true);
   document.getElementById("replaybtn").onclick=startReplay;
   CH.coin=D.coin;CH.c=D.candles||[];CH.pos=D.position;drawChart(0);
   drawEquity(0);syncFills(true,true);startHub();startLive();
-  setInterval(()=>{if(!REPLAY){const c=document.getElementById("clock");if(c)c.textContent=hms(D.sample?D.generated_ms:Date.now())}},1000);
+  setInterval(()=>{
+    if(REPLAY)return;
+    document.getElementById("clock").textContent=hms(D.sample?D.generated_ms:Date.now());
+    if(wasStale!==deskStale()){updateHeader(false);drawChart(0)}
+  },1000);
   document.getElementById("clock").textContent=hms(D.sample?D.generated_ms:Date.now());
   if(!D.sample){if(location.protocol==="file:")setTimeout(()=>location.reload(),60000);else setInterval(poll,30000)}
 }

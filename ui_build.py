@@ -159,7 +159,8 @@ def build_data(st, lp, rows, eq, candles_fn=None):
                "FILL_STOP": "STOP", "LIQUIDATED": "LIQ"}[r["event"]]
         if r["event"] == "FILL_ENTRY":
             lev = p.get("lev") or CFG["accounts"].get(r["account"])
-            right = f"{CFG['margin_frac']:.0%} · {lev}x"; val = None
+            right = f"${float(r['notional']):.2f} · {lev}x" if r.get("notional") else f"{lev}x"
+            val = None
         else:
             val = fnum(r["pnl"]); right = None
         fills.append({"ms": row_ms(r), "time": r["ts_cst"][11:16], "tag": tag, "coin": r["coin"], "acct": r["account"],
@@ -237,7 +238,7 @@ def roles_from(st, lp, rows, coin):
     out = {}
     def put(k, reading, state, detail=""): out[k] = {"reading": reading, "state": state, "detail": detail}
 
-    m = R.get("Macro Scout")
+    m = R.get("Macro Scout v2", R.get("Macro Scout"))
     if isinstance(m, list) and m[1] != "skipped":
         put("Macro Scout", parse_macro(m[1]) or m[1][:40], "online", f"score {m[0]:+d} · {m[1]}")
     else: put("Macro Scout", "no data", "skipped" if "Macro Scout" in sk else "idle")
@@ -250,7 +251,7 @@ def roles_from(st, lp, rows, coin):
         put("ETF Flows", rd, "online", f"score {e[0]:+d} · {e[1]}")
     else: put("ETF Flows", "no data", "skipped" if "ETF Flows" in sk else "idle")
 
-    n = R.get("News Filter")
+    n = R.get("News Filter v2", R.get("News Filter"))
     if n and "News Filter" not in sk:
         nb = [s for s in trig if any(x.startswith("news") for x in s["notes"])]
         put("News Filter", n.replace(" in last 3h", " · last 3h"), "online", "; ".join(x for s in nb for x in s["notes"] if x.startswith("news")))
@@ -293,7 +294,11 @@ def roles_from(st, lp, rows, coin):
     pos5 = [p for p in st.get("positions", []) if p.get("acct") == "5x"]
     ords = st.get("orders", [])
     passed = [s for s in sigs if s.get("result") == "PASSED"]
-    if passed:
+    if lp.get("risk_limits"):
+        budget = lp["risk_limits"].get("5x")
+        put("Leverage Sizer", f"{budget:.1%} risk · {lp['max_open']} slots", "online" if passed else "idle",
+            "Planned stop loss per new 5x trade including estimated costs. Gaps can exceed it.")
+    elif passed:
         put("Leverage Sizer", f"{CFG['margin_frac']:.0%} · {CFG['accounts']['5x']}x ({passed[-1]['coin']})", "online", "; ".join(passed[-1].get("orders", [])))
     else: put("Leverage Sizer", f"idle · {CFG['margin_frac']:.0%} · {CFG['accounts']['5x']}x / 40x", "idle", "configured sizing; no passed signal this pass")
     evs = lp.get("events") or []
@@ -407,12 +412,16 @@ def main():
             tmp = f"/tmp/paperdesk-{name}.html"; render(data, tmp)
             screenshot(tmp, os.path.join(UI, name)); print("wrote", os.path.join(UI, name))
         return
-    render(D, OUT); print("wrote", OUT)
+    write_dashboard(D)
+    if "--png" in sys.argv:
+        screenshot(OUT, os.path.join(UI, "dashboard.png")); print("wrote", os.path.join(UI, "dashboard.png"))
+
+def write_dashboard(D):
+    """Keep both standalone pages in sync with their adjacent JSON snapshots."""
     blob = json.dumps(D, default=str)
     for d in (UI, os.path.join(DIR, "site")):
         if os.path.isdir(d):
+            render(D, os.path.join(d, "index.html"))
             tmp = os.path.join(d, "data.json.tmp"); open(tmp, "w").write(blob); os.replace(tmp, os.path.join(d, "data.json"))
-    if "--png" in sys.argv:
-        screenshot(OUT, os.path.join(UI, "dashboard.png")); print("wrote", os.path.join(UI, "dashboard.png"))
 
 if __name__ == "__main__": main()

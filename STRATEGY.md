@@ -1,5 +1,7 @@
 # Paper Desk strategy (PAPER TRADING ONLY)
 
+The rules below describe the legacy v1 desk. See [the v2 strategy and replay](REPLAY.md) for the current paper runner, historical comparison and limitations.
+
 Source: @A_Pirate_I post https://x.com/A_Pirate_I/status/2124177053423431969 and the linked article
 "AI Trading Desk-in-a-Box: Full 12-Step Roadmap to Connect Grok Bot to Your Trading Bots + Jev" (raw: source-article-raw.txt).
 

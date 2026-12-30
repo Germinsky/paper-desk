@@ -22,7 +22,7 @@ M = 60_000
 ET = ZoneInfo("America/New_York")
 
 
-from realdata import real_data
+from realdata import ABL, real_data, synthetic_parity_data
 
 
 def _macro():
@@ -41,8 +41,9 @@ def _sig(log):
              e.get("funding")) for e in log]
 
 
-def test_live_backtest_parity(cfg):
-    start, end, c1, c15, fund = real_data()
+@pytest.mark.parametrize("make_data", [synthetic_parity_data] + ([real_data] if (ABL / "BTC_15m_50d.json").exists() else []))
+def test_live_backtest_parity(cfg, make_data):
+    start, end, c1, c15, fund = make_data()
     mk = lambda: HistMarket(copy.deepcopy(c1), copy.deepcopy(c15), copy.deepcopy(fund), _macro(), INFO4, cfg)
     st_bt, log_bt = run_backtest(start, end, mk(), cfg)
     st_live, log_live = run_backtest(start, end, mk(), cfg, chunk_ms=30 * M)

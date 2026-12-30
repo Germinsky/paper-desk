@@ -14,11 +14,16 @@ class HistMarket(engine.MarketView):
     info: {coin: {szDecimals, maxLeverage, marginTable}}. Decisions use only bars closed by decision time."""
     def __init__(self, c1, c15, funding, macro, info, cfg=DEFAULT):
         self.c1, self.c15, self.f, self.macro, self.info_, self.cfg = c1, c15, funding, macro, info, cfg
+        self.t1 = {c: [int(b["t"]) for b in v] for c, v in c1.items()}
         self.t15 = {c: [int(b["t"]) for b in v] for c, v in c15.items()}
+        self.f = {c: sorted(v, key=lambda r: int(r["time"])) for c, v in funding.items()}
+        self.ft = {c: [int(r["time"]) for r in v] for c, v in self.f.items()}
         self.lookback = 1300
 
     def bars_1m(self, coin, start_ms, end_ms):
-        return [b for b in self.c1.get(coin, []) if start_ms - MIN_MS <= int(b["t"]) and int(b["t"]) + MIN_MS <= end_ms]
+        ts = self.t1.get(coin, [])
+        return self.c1.get(coin, [])[bisect.bisect_left(ts, start_ms - MIN_MS):
+                                     bisect.bisect_right(ts, end_ms - MIN_MS)]
 
     def bars_15m_closed(self, coin, upto_close_ms):
         ts = self.t15.get(coin, [])
@@ -26,7 +31,8 @@ class HistMarket(engine.MarketView):
         return self.c15[coin][max(0, i - self.lookback):i]
 
     def funding_rows(self, coin, start_ms, end_ms):
-        return self.f.get(coin, []), True
+        ts = self.ft.get(coin, [])
+        return self.f.get(coin, [])[bisect.bisect_left(ts, start_ms):bisect.bisect_right(ts, end_ms)], True
 
     def info(self, coin):
         return self.info_.get(coin)
@@ -40,7 +46,9 @@ class HistMarket(engine.MarketView):
             return None
         sig = regime_and_trigger(coin, c15, self.cfg)
         macro = macro_v2(self.macro or {}, decision_ms / 1000, self.cfg)
-        fh, prem, z = funding_stats(self.f.get(coin, []), decision_ms, self.cfg)
+        i = bisect.bisect_right(self.ft.get(coin, []), decision_ms)
+        recent = self.f.get(coin, [])[max(0, i - self.cfg.funding_z_window_h):i]
+        fh, prem, z = funding_stats(recent, decision_ms, self.cfg)
         lv = sig.get("levels") or {}
         funding = funding_oi_v2(fh, prem, z, None, None, lv.get("rsi"), self.cfg)
         # whale/L2/CVD and news have no historical record: neutral (0), same for every run
