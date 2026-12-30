@@ -4,6 +4,7 @@ and rows carry a deterministic event_id so a replay after a crash never duplicat
 from __future__ import annotations
 
 import csv
+import io
 import json
 import os
 from datetime import datetime
@@ -76,13 +77,31 @@ class Store:
         return None
 
     def existing_ids(self):
-        if not os.path.exists(self.trades_p):
+        if not os.path.exists(self.trades_p) or os.path.getsize(self.trades_p) == 0:
             return set()
         with open(self.trades_p, newline="") as f:
-            rd = csv.DictReader(f)
-            if not rd.fieldnames or "event_id" not in rd.fieldnames:
-                return set()
-            return {r["event_id"] for r in rd if r.get("event_id")}
+            rd = csv.reader(f, strict=True)
+            header = next(rd)
+            if header == COLS:
+                return {row[-1] for row in rd if len(row) == len(COLS) and row[-1]}
+            if header != COLS[:-1]:
+                raise ValueError("Unrecognized trades.csv header. No rows appended.")
+            # The v1 journal can already contain v2 rows with IDs in an
+            # unnamed final column. Preserve them even on a crash retry.
+            buf = io.StringIO(newline="")
+            writer = csv.writer(buf)
+            writer.writerow(COLS)
+            seen = set()
+            for row in rd:
+                if len(row) == len(header):
+                    row.append("")
+                if len(row) != len(COLS):
+                    raise ValueError(f"Unexpected trades.csv width at line {rd.line_num}")
+                if row[-1]:
+                    seen.add(row[-1])
+                writer.writerow(row)
+        atomic_write_text(self.trades_p, buf.getvalue())
+        return seen
 
     def commit(self, state, events):
         """Buffer rows in state, save state atomically, then append rows not already in trades.csv."""
@@ -103,7 +122,7 @@ class Store:
         if not pend:
             return 0
         seen = self.existing_ids()
-        new_file = not os.path.exists(self.trades_p)
+        new_file = not os.path.exists(self.trades_p) or os.path.getsize(self.trades_p) == 0
         n = 0
         with open(self.trades_p, "a", newline="") as f:
             w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")

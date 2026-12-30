@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 from datetime import datetime, timedelta
 
-from .config import CST, effective_leverage, liq_price_short
+from .config import CST, MIN_MS, effective_leverage, liq_price_short
 
 
 def round_sz(sz: float, dec: int) -> float:
@@ -26,6 +26,26 @@ def stop_pct_for(atr15: float, px: float, cfg) -> float:
     return min(max(cfg.stop_atr_mult * atr15 / px, cfg.stop_min), cfg.stop_max)
 
 
+def price_tick(px, sz_decimals):
+    """Perp price precision: five significant figures, up to 6 - szDecimals places, integers OK."""
+    return 10.0 ** min(0, max(math.floor(math.log10(px)) - 4, int(sz_decimals) - 6))
+
+
+def entry_limit(ask, levels, info, cfg):
+    """Sell no lower than the current ask and the signal close plus the entry buffer."""
+    if not cfg.entry_improvement_atr:
+        return ask
+    px = max(ask, levels["close"] + cfg.entry_improvement_atr * levels.get("atr", 0.0))
+    tick = price_tick(px, info["szDecimals"])
+    return round(math.ceil(px / tick - 1e-9) * tick, 6)
+
+
+def stop_cost(stop_pct, cfg):
+    """Conservative planned loss per dollar of notional, before gaps and funding."""
+    return ((1 + stop_pct) * (1 + cfg.hist_stop_slip) * (1 + cfg.fee_taker)
+            - 1 + cfg.fee_maker + cfg.maker_slip)
+
+
 def size_order(acct, lev_req, info, coin, px, stop_pct, equity, ts_ms, pid, cfg, strategy="v2"):
     """Post-only short resting at px. Margin is the ACTUAL isolated margin of the rounded size."""
     margin_target = cfg.margin_frac * equity
@@ -36,12 +56,22 @@ def size_order(acct, lev_req, info, coin, px, stop_pct, equity, ts_ms, pid, cfg,
         lev = effective_leverage(lev0, info["maxLeverage"], tier, stop_pct, cfg.stop_liq_buf)
     else:
         lev = lev0
-    size = round_sz(margin_target * lev / px, int(info["szDecimals"]))
+    dec = int(info["szDecimals"])
+    target = margin_target * lev
+    limit = dict(cfg.risk_limits).get(acct) if strategy == "v2" else None
+    if limit is not None:
+        target = min(target, equity * limit / stop_cost(stop_pct, cfg))
+    # For a half exit both legs must fit the lot increment.
+    lots = 2 if limit is not None and cfg.tp1_frac == 0.5 else 1
+    size = round_sz(target / (px * lots), dec) * lots
     if size <= 0 or size * px < cfg.min_order_value:
         return None
     margin = size * px / lev            # rounded-size margin accounting
     return {"id": pid, "acct": acct, "coin": coin, "lev": lev, "lev_requested": lev_req, "order_px": px,
-            "placed_ms": ts_ms, "expires_ms": ts_ms + cfg.order_ttl_min * 60_000, "size": size,
+            "placed_ms": ts_ms, "expires_ms": ts_ms + cfg.order_ttl_min * MIN_MS, "size": size,
+            "sz_decimals": dec, "passive_exit_min": cfg.passive_exit_min if strategy == "v2" else 0,
+            "entry_model": cfg.entry_model if strategy == "v2" else "legacy",
+            "planned_stop_loss": size * px * stop_cost(stop_pct, cfg),
             "margin": margin, "stop_pct": stop_pct, "tp2_level": None, "status": "pending",
             "tier_lev": tier, "strategy": strategy}
 

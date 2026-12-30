@@ -26,11 +26,13 @@ class HLClient:
         self.clock = clock
         self.sleep = sleep
         self.transport = transport or self._http
-        self.t0 = clock()
+        self.t0 = None  # start the HL budget on the first request, after macro/news I/O
         self.last = 0.0
         self.calls = {"n": 0, "ok": 0, "retries": 0, "r429": 0, "r5xx": 0, "net": 0, "failed": 0, "cache_hits": 0}
 
     def budget_left(self):
+        if self.t0 is None:
+            return self.budget_s
         return self.budget_s - (self.clock() - self.t0)
 
     def _http(self, payload, timeout):
@@ -40,6 +42,8 @@ class HLClient:
             return json.loads(r.read())
 
     def post(self, payload, timeout=12, backoff=(2, 4, 8, 16)):
+        if self.t0 is None:
+            self.t0 = self.clock()
         last = None
         for k in range(len(backoff) + 1):
             left = self.budget_left()
@@ -173,5 +177,7 @@ class CandleCache:
         if keep_ms:
             cut = end_ms - keep_ms
             bars = {t: c for t, c in bars.items() if t >= min(cut, lo)}
-        self._save(coin, interval, bars)
+        # An unfinished candle may change before close. It cannot be a fill
+        # source if a subsequent refresh returns an empty or partial result.
+        self._save(coin, interval, {t: c for t, c in bars.items() if t + iv <= end_ms})
         return [bars[t] for t in sorted(bars) if lo <= t <= end_ms]

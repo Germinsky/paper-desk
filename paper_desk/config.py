@@ -1,4 +1,4 @@
-"""Typed v2 configuration (I6_PULLBACK_SOLG) and leverage safety invariants."""
+"""Paper profiles and leverage safety invariants."""
 from __future__ import annotations
 
 import math
@@ -31,7 +31,12 @@ class Config:
     start_balance: float = 150.0
     accounts: tuple = (("5x", 5), ("40x", 40))
     margin_frac: float = 0.20
-    max_open: int = 3
+    max_open: int = 2
+    # Planned stop loss as a fraction of equity. Margin/leverage remain upper bounds.
+    risk_limits: tuple = (("5x", 0.005), ("40x", 0.010))
+    entry_improvement_atr: float = 0.5
+    passive_exit_min: int = 15
+    entry_model: str = "rebound"
     fee_maker: float = 0.00015
     fee_taker: float = 0.00045
     maker_slip: float = 0.0001
@@ -112,6 +117,8 @@ class Config:
 
 
 DEFAULT = Config()
+ORIGINAL_V2 = DEFAULT.with_(entry_model="pullback", max_open=3, risk_limits=(),
+                            entry_improvement_atr=0, passive_exit_min=0)
 
 
 def max_safe_leverage(stop_pct: float, tier_lev: float, buf: float) -> int:

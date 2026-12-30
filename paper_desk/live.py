@@ -11,7 +11,7 @@ import traceback
 from datetime import datetime
 
 from . import engine
-from .adapters.hyperliquid import CandleCache, HLClient
+from .adapters.hyperliquid import CandleCache, HLClient, HLUnavailable
 from .adapters.macro import fetch_macro
 from .adapters.news import fetch_news
 from .config import BAR15_MS, CST, DEFAULT, MIN_MS
@@ -51,11 +51,18 @@ class LiveMarket(engine.MarketView):
     def bars_1m(self, coin, start_ms, end_ms):
         if coin not in self._b1:
             try:
-                self._b1[coin] = self.cache.candles(coin, "1m", start_ms, end_ms, keep_ms=2 * 86400000)
+                bars = self.cache.candles(coin, "1m", start_ms, end_ms, keep_ms=2 * 86400000)
             except Exception as e:
-                self._b1[coin] = []
-                self.skipped.append("{} 1m candles failed ({})".format(coin, type(e).__name__))
-        return [b for b in self._b1[coin] if int(b["T"]) < end_ms]
+                raise HLUnavailable(f"{coin} execution candles unavailable, retry pass") from e
+            closed = [b for b in bars if int(b["T"]) < end_ms]
+            last = end_ms - end_ms % MIN_MS - MIN_MS
+            if not closed or int(closed[-1]["t"]) != last:
+                raise HLUnavailable(f"{coin} execution feed behind, retry pass")
+            gaps = CandleCache.gaps([int(b["t"]) for b in closed], MIN_MS)
+            if gaps:
+                self.notes.append(f"{coin} execution history has {len(gaps)} gaps. No fills assumed in gaps.")
+            self._b1[coin] = closed
+        return self._b1[coin]
 
     def bars_15m_closed(self, coin, upto_close_ms):
         if coin not in self._b15:
@@ -150,37 +157,41 @@ class LiveMarket(engine.MarketView):
         info = self.info(coin)
         if not info:
             return None
+        # A late pass may manage past fills but cannot create orders in the past.
+        if self.now - decision_ms >= BAR15_MS:
+            return {"signal": {"trigger": False, "reasons": ["stale decision on catch-up"]}}
         sig = regime_and_trigger(coin, c15, self.cfg)
+        if not sig.get("trigger"):
+            return {"signal": sig}
         series = (self.macro or {}).get("series") or {}
         macro = macro_v2(series, decision_ms / 1000, self.cfg)
         rows, ok = self.funding_hist_signal(coin)
         fh, prem, z = funding_stats(rows, decision_ms, self.cfg)
         lv = sig.get("levels") or {}
-        oi_ch = px_ch = None
-        current = decision_ms >= self.now - BAR15_MS
-        if current:
-            oi = float(info.get("openInterest") or 0)
-            prev_oi = state.get("last_oi", {}).get(coin)
-            prev_px = state.get("last_px", {}).get(coin)
-            mk = float(info.get("markPx") or 0)
-            oi_ch = oi / prev_oi - 1 if prev_oi else None
-            px_ch = mk / prev_px - 1 if prev_px else None
-            if prem is None and info.get("premium") not in (None, ""):
-                prem = float(info["premium"])
+        oi = float(info.get("openInterest") or 0)
+        prev_oi = state.get("last_oi", {}).get(coin)
+        prev_px = state.get("last_px", {}).get(coin)
+        mk = float(info.get("markPx") or 0)
+        oi_ch = oi / prev_oi - 1 if prev_oi else None
+        px_ch = mk / prev_px - 1 if prev_px else None
+        if prem is None and info.get("premium") not in (None, ""):
+            prem = float(info["premium"])
         funding = funding_oi_v2(fh, prem, z, oi_ch, px_ch, lv.get("rsi"), self.cfg)
-        whale = news = None
-        px = float(lv.get("close") or 0)
-        if sig.get("trigger") and current:
-            tr = self.trades(coin)
-            bk = BookSnapshot.from_hl(coin, self.book(coin))
-            whale = whale_score(coin, tr or [], bk, self.now, self.cfg) if tr is not None else (0, "whale n/a")
-            if self.news and not self.news["skipped"]:
-                news = news_check(coin, self.news["items"], self.now, self.cfg)
-            bkd = self.book(coin)
-            if bkd:
-                px = float(bkd["levels"][1][0]["px"])
+        news = None
+        px, placed_ms = None, self.now
+        tr = self.trades(coin)
+        bk = BookSnapshot.from_hl(coin, self.book(coin))
+        if bk and bk.time < self.now - MIN_MS:
+            self.skipped.append(f"Executor: stale {coin} order book")
+            bk = None
+        whale = whale_score(coin, tr or [], bk, self.now, self.cfg) if tr is not None else (0, "whale n/a")
+        if self.news and not self.news["skipped"]:
+            news = news_check(coin, self.news["items"], self.now, self.cfg)
+        if bk and bk.bids[0][0] > 0 and bk.asks[0][0] > bk.bids[0][0]:
+            px = bk.asks[0][0]
+            placed_ms = max(placed_ms, bk.time)
         return {"signal": sig, "macro": macro, "funding": funding, "whale": whale, "news": news,
-                "order_px": px, "info": info}
+                "order_px": px, "placed_ms": placed_ms, "info": info}
 
 
 def daily_text(state, store):
@@ -217,7 +228,8 @@ def daily_text(state, store):
         if hasattr(v1, "open"):
             del v1.open
     text = captured.get("text")
-    if not text or "## Session " not in text:
+    if not text or ("## Session " not in text and os.path.exists(store.trades_p)
+                    and os.path.getsize(store.trades_p) > 0):
         raise RuntimeError("daily rebuild produced no session blocks")
     return text
 
@@ -226,9 +238,6 @@ def run_pass(data_dir, *, shadow=True, seed_from=None, now_ms=None, cfg=DEFAULT,
     data_dir = os.path.realpath(data_dir)
     store = Store(data_dir, allow_live=allow_live and not shadow)
     now_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
-    if seed_from and not os.path.exists(store.state_p):
-        shutil.copyfile(seed_from, store.state_p)
-        shutil.copyfile(seed_from, os.path.join(data_dir, "seed_state.json"))
     lock = open(os.path.join(data_dir, ".desk.lock"), "a")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -236,6 +245,10 @@ def run_pass(data_dir, *, shadow=True, seed_from=None, now_ms=None, cfg=DEFAULT,
         lock.close()
         return {"status": "locked", "detail": "another pass holds the lock"}
     try:
+        if seed_from and not os.path.exists(store.state_p):
+            shutil.copyfile(seed_from, os.path.join(data_dir, "seed_state.json"))
+            with open(seed_from) as f:
+                atomic_write_json(store.state_p, json.load(f))
         state = store.load_state()
         if state is None:
             state = engine.new_state(cfg, cst_str(now_ms))
@@ -245,18 +258,24 @@ def run_pass(data_dir, *, shadow=True, seed_from=None, now_ms=None, cfg=DEFAULT,
         state["passes"] = state.get("passes", 0) + 1
         client = client or HLClient(cfg.user_agent)
         cache = CandleCache(client, os.path.join(data_dir, "cache"))
-        report = {"engine": "desk_v2", "mode": "shadow" if shadow else "live", "pass_time_cst": cst_str(now_ms),
+        report = {"engine": "desk_v2", "entry_model": cfg.entry_model,
+                  "risk_limits": dict(cfg.risk_limits), "max_open": cfg.max_open,
+                  "mode": "shadow" if shadow else "live", "pass_time_cst": cst_str(now_ms),
                   "loaded": loaded, "roles": {}, "signals": [], "events": [], "skipped": [], "notes": []}
+        mv = LiveMarket(client, cache, cfg, now_ms, state, None)
+        mv.load_macro(data_dir)
+        mv.load_news(data_dir)
         try:
-            info = client.meta_ctx()
+            info = mv.info_ = client.meta_ctx()
         except Exception as e:
             info = None
             report["skipped"].append("Market data: metaAndAssetCtxs failed ({})".format(type(e).__name__))
-        mv = LiveMarket(client, cache, cfg, now_ms, state, info)
-        mv.load_macro(data_dir)
-        mv.load_news(data_dir)
+        if not info and not (state["positions"] or state["orders"]):
+            raise HLUnavailable("Market data unavailable, retry pass")
         if state.get("v2_cursor_ms") is None:
-            state["v2_cursor_ms"] = state.get("last_pass_ms") or now_ms
+            # Start a new journal at the most recent completed decision.
+            # Any order still rests from observation time, never retroactively.
+            state["v2_cursor_ms"] = state.get("last_pass_ms") or now_ms - now_ms % BAR15_MS - MIN_MS
         cursor0 = state["v2_cursor_ms"]
         events = engine.drive(state, now_ms, mv, cfg, [])
         if info:
@@ -266,7 +285,7 @@ def run_pass(data_dir, *, shadow=True, seed_from=None, now_ms=None, cfg=DEFAULT,
                     state.setdefault("last_px", {})[coin] = float(info[coin].get("markPx") or 0)
         marks = {c: float(info[c]["markPx"]) for c in cfg.whitelist if info and c in info}
         for acct, a in state["accounts"].items():
-            if marks or not any(p["acct"] == acct for p in state["positions"]):
+            if all(p["coin"] in marks for p in state["positions"] if p["acct"] == acct):
                 mtm = account_mtm(state, acct, marks)
                 a["mtm"] = mtm
                 a["peak_mtm"] = max(a.get("peak_mtm", cfg.start_balance), mtm)
@@ -305,13 +324,19 @@ def run_pass(data_dir, *, shadow=True, seed_from=None, now_ms=None, cfg=DEFAULT,
         report["accounts"] = {k: {"equity": round(v["equity"], 4), "mtm": round(v.get("mtm", v["equity"]), 4)}
                               for k, v in state["accounts"].items()}
         report["hl_http"] = client.calls
-        report["status"] = "ok"
+        latest = now_ms - now_ms % BAR15_MS - BAR15_MS
+        complete = all(c in marks and bars and int(bars[-1]["t"]) == latest for c, bars in c15_by.items())
+        report["status"] = "ok" if complete else "degraded"
         store.write_last_pass(report)
         store.write_daily(daily_text(state, store))
         store.append_equity({"ms": now_ms, "ts_cst": cst_str(now_ms)[:16],
                              **{a: {"equity": round(v["equity"], 4), "mtm": round(v.get("mtm", v["equity"]), 4)}
                                 for a, v in state["accounts"].items()}})
         return report
+    except HLUnavailable as e:
+        # Never persist an execution cursor past an outage. Retry from the
+        # previous durable state so fills, stops and expiries are rechecked.
+        return {"status": "error", "detail": str(e)}
     except Exception as e:
         traceback.print_exc()
         return {"status": "error", "detail": "{}: {}".format(type(e).__name__, e)}
